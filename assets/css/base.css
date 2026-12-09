@@ -57,6 +57,7 @@ img { max-width: 100%; display: block; }
 
 /* ---------- ごあいさつ ---------- */
 .greet { max-width: 34em; margin: 0 auto; padding: 12svh 0 0; }
+.greet:empty { display: none; }
 .greet p { margin: 0 0 1.2em; font-size: 15px; line-height: 2.1; letter-spacing: .04em; }
 .greet > p:first-of-type { font-family: var(--serif); font-size: 18px; }
 .welcome { margin: 28px 0 0; padding: 18px 18px 16px; border: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); border-radius: 2px; }
@@ -98,7 +99,6 @@ img { max-width: 100%; display: block; }
 .outro dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; max-width: 22em; margin: 34px auto 0; text-align: left; font-size: 13.5px; }
 .outro dt { font: 500 10.5px/2.2 var(--mono); letter-spacing: .2em; color: var(--sub); }
 .outro dd { margin: 0; }
-.outro .msg { max-width: 30em; margin: 44px auto 0; font-size: 13.5px; line-height: 2.1; color: var(--sub); }
 .outro .cta { max-width: 22em; margin-inline: auto; }
 .credit { margin-top: 48px; font: 500 10.5px/2 var(--mono); letter-spacing: .18em; color: var(--sub); }
 

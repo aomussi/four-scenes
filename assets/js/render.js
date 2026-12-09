@@ -28,11 +28,11 @@ export function renderHero(site, songs) {
     </div>`;
 }
 
+// 挨拶と Note は制作者本人の言葉だけを出す（空なら何も出さない）
 export function renderGreeting(site) {
-  return (
-    site.greeting.map((p) => `<p>${esc(p)}</p>`).join("") +
-    `<aside class="welcome"><p class="label">Note</p><p>${esc(site.welcome)}</p></aside>`
-  );
+  const paras = site.greeting.filter((p) => p.trim()).map((p) => `<p>${esc(p)}</p>`).join("");
+  const note = site.welcome.trim() ? `<aside class="welcome"><p class="label">Note</p><p>${esc(site.welcome)}</p></aside>` : "";
+  return paras + note;
 }
 
 export function renderIndex(songs) {
@@ -56,7 +56,7 @@ function storyBlock(s) {
       <button class="story-btn" data-story="${s.id}"><span>物語を読む</span><span><small>約${readMinutes(s)}分</small><span class="arr" aria-hidden="true"></span></span></button></div>`;
   }
   return `<div class="story" data-focus><p class="label">Story</p>
-    <div class="soon-box"><p class="soon-en">Coming Soon</p><p class="soon-ja">この曲の物語は、いま書いています。</p></div></div>`;
+    <div class="soon-box"><p class="soon-en">Coming Soon</p></div></div>`;
 }
 
 export function renderSong(s) {
@@ -69,7 +69,7 @@ export function renderSong(s) {
       <div>
         <p class="th-no">${esc(s.no)}</p>
         <p class="th-ro">${esc(s.romaji)} · ${fmt(s.duration)}</p>
-        <p class="th-scene"><b>${esc(s.scene.temp)}</b>${esc(s.scene.time)}</p>
+        <p class="th-scene"><b>${esc(s.scene.temp)}</b></p>
         ${extraHead}
       </div>
       <h2 class="th-title">${esc(s.title)}</h2>
@@ -91,7 +91,6 @@ export function renderOutro(site) {
   return `<p class="eyebrow">SEE YOU ON STAGE</p>
     <h2>${esc(site.live.name)}</h2>
     <dl><dt>DATE</dt><dd>${esc(site.live.date)}</dd><dt>VENUE</dt><dd>${esc(site.live.venue)}</dd><dt>TIME</dt><dd>${esc(site.live.time)}</dd></dl>
-    <p class="msg">感想やアイデアは、LINEでいつでも。</p>
     <button class="cta" id="again"><span class="tri" aria-hidden="true"></span>もう一度、最初から</button>
     <p class="credit">${esc(site.author)} / ${esc(site.band)}</p>`;
 }
