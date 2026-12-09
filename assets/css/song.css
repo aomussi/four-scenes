@@ -37,7 +37,11 @@
 .body { max-width: 34em; margin: 0 auto; padding: 0 var(--gut); }
 .lyrics { padding-top: 60px; }
 .stanza { margin-top: 1.7em; }
-.ly { display: block; font: 400 16px/2.15 var(--serif); letter-spacing: .07em; padding-left: 1em; text-indent: -1em; }
+.ly {
+  display: block; font: 400 16px/2.15 var(--serif); letter-spacing: .07em; padding-left: 1em; text-indent: -1em;
+  /* 収まらないときは空白や句読点のところで折り返す（語の途中では折らない）。それでも収まらない行だけ途中で折る */
+  word-break: keep-all; overflow-wrap: anywhere;
+}
 .ly rt { font-size: .5em; letter-spacing: .1em; }
 .story { padding-top: 64px; }
 .story-lead { margin: 22px 0 0; font: 400 15px/2.1 var(--serif); color: var(--sub); letter-spacing: .06em; }
