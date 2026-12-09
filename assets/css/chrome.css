@@ -6,6 +6,10 @@
   display: flex; justify-content: space-between; align-items: center;
   padding: calc(env(safe-area-inset-top) + 14px) 18px 22px;
   font: 500 10.5px/1 var(--mono); letter-spacing: .18em; color: var(--ink); pointer-events: none;
+  /* iOS Safari 26以降は、上端の固定要素の背景色で時刻の帯を塗る。
+     透明のままだと読み込み時の紙の色で止まるので、曲の背景色を不透明に持たせ、下へ向けてマスクで消す */
+  background-color: var(--bg);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
 }
 .hud::before {
   content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .5s;
