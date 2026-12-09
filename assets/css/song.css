@@ -1,0 +1,99 @@
+/* 曲セクション・MV・歌詞・物語の入口 */
+
+/* 上の余白（38svh）には文字を置かない。色の切り替えはこの中で起きる */
+.track { position: relative; padding: 38svh 0 6svh; }
+.track > * { position: relative; z-index: 1; }
+
+.th {
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; max-width: 1040px;
+  margin: 0 auto; padding: 0 var(--gut); min-height: 46svh; scroll-margin-top: 64px;
+}
+.th-no { font: 400 68px/1 var(--serif); letter-spacing: -.02em; margin: 0; }
+.th-ro { margin: 10px 0 0; font: 500 10.5px/1.6 var(--mono); letter-spacing: .24em; text-transform: uppercase; color: var(--sub); }
+.th-scene { margin: 26px 0 0; font-size: 12.5px; line-height: 2; color: var(--sub); letter-spacing: .06em; }
+.th-scene b { display: block; font-weight: 400; color: var(--ink); font-family: var(--serif); font-size: 15px; letter-spacing: .1em; }
+.th-title { margin: 0; writing-mode: vertical-rl; font: 400 clamp(34px, 10vw, 58px)/1.2 var(--serif); letter-spacing: .2em; white-space: nowrap; }
+
+/* ---------- MV ---------- */
+.mv { position: relative; aspect-ratio: 16/9; margin: 24px 0 0; background: #000; overflow: hidden; }
+@media (min-width: 900px) { .mv { width: min(960px, calc(100% - 96px)); margin-inline: auto; } }
+.mv .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mv .poster img { width: 100%; height: 100%; object-fit: cover; }
+.mv .play {
+  position: absolute; left: 50%; top: 50%; width: 66px; height: 66px; translate: -50% -50%; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .85); background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.mv .play::before {
+  content: ""; position: absolute; left: 27px; top: 22px;
+  border-left: 15px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+}
+.mv .dur { position: absolute; right: 12px; bottom: 10px; font: 500 11px/1 var(--mono); letter-spacing: .14em; color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+.mv .mv-video { position: absolute; inset: 0; width: 100%; height: 100%; background: #000; border: 0; }
+.mv.is-mounted .poster { visibility: hidden; }
+[data-motion="lite"] .mv .play { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0, 0, 0, .35); }
+
+/* ---------- 歌詞・物語の入口 ---------- */
+.body { max-width: 34em; margin: 0 auto; padding: 0 var(--gut); }
+.lyrics { padding-top: 60px; }
+.stanza { margin-top: 1.7em; }
+.ly { display: block; font: 400 16px/2.15 var(--serif); letter-spacing: .07em; padding-left: 1em; text-indent: -1em; }
+.ly rt { font-size: .5em; letter-spacing: .1em; }
+.story { padding-top: 64px; }
+.story-lead { margin: 22px 0 0; font: 400 15px/2.1 var(--serif); color: var(--sub); letter-spacing: .06em; }
+.story-btn {
+  display: flex; width: 100%; justify-content: space-between; align-items: center; margin-top: 18px; padding: 18px 4px;
+  border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); font: 400 15px/1 var(--serif); letter-spacing: .16em;
+}
+.story-btn small { font: 500 10.5px/1 var(--mono); letter-spacing: .14em; color: var(--sub); }
+.story-btn .arr { display: inline-block; width: 26px; height: 1px; background: currentColor; position: relative; margin-left: 12px; vertical-align: middle; }
+.story-btn .arr::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid; border-right: 1px solid; rotate: 45deg; }
+.soon-box { margin-top: 20px; padding: 28px 20px; border: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); text-align: center; }
+.soon-en { margin: 0; font: 400 22px/1.2 var(--serif); letter-spacing: .24em; }
+.soon-ja { margin: 12px 0 0; font-size: 12.5px; color: var(--sub); letter-spacing: .08em; }
+
+/* ---------- 曲ごとの演出（値は effects.js が入れる） ---------- */
+
+/* 01 ローパス・サマー: 題名は画面中央でだけくっきり（LPFの滲み）と THEN / NOW */
+[data-song="t01"] .th-title { filter: blur(var(--lpf, 0px)); opacity: var(--lpo, 1); }
+.thennow { display: inline-flex; gap: 8px; margin-top: 22px; font: 500 10px/1 var(--mono); letter-spacing: .22em; }
+.thennow span { padding: 5px 7px; border: 1px solid var(--line); color: var(--sub); transition: .4s; }
+.thennow span.on { border-color: var(--ink); color: var(--ink); }
+
+/* 02 どっちんどん: ネオン管、発光とわずかな色ズレ、点滅してから点く題名 */
+[data-song="t02"] .th-no {
+  font-family: "Monoton", var(--serif); font-size: 62px; color: #ff74c0;
+  text-shadow: 0 0 10px rgba(255, 79, 174, .75), 0 0 28px rgba(255, 79, 174, .45);
+}
+[data-song="t02"] .th-title {
+  color: #fff3fb;
+  text-shadow: -1.5px 0 rgba(57, 230, 255, .75), 1.5px 0 rgba(255, 79, 174, .75), 0 0 14px rgba(255, 79, 174, .7), 0 0 34px rgba(255, 79, 174, .4);
+}
+[data-song="t02"].inview .th-title { animation: flicker 1.6s steps(1) 1; }
+@keyframes flicker { 0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .3; } 18% { opacity: 1; } 30% { opacity: .6; } 34% { opacity: 1; } }
+[data-song="t02"] .ly { text-shadow: 0 0 12px rgba(255, 79, 174, .18); }
+.neonwords { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.neonwords span { position: absolute; font: 400 clamp(30px, 10vw, 72px)/1 "Monoton", sans-serif; opacity: .38; animation: bob 2.2s ease-in-out infinite alternate; }
+.neonwords .w1 { top: 4%; left: -4%; color: #ff5eb6; text-shadow: 0 0 14px rgba(255, 79, 174, .8); }
+.neonwords .w2 { top: 44%; right: -8%; color: #47e8ff; text-shadow: 0 0 14px rgba(57, 230, 255, .8); animation-delay: -.7s; }
+.neonwords .w3 { top: 88%; left: 4%; color: #b07cff; text-shadow: 0 0 14px rgba(155, 92, 255, .8); animation-delay: -1.3s; }
+@keyframes bob { to { transform: translateY(-10px); } }
+[data-motion="lite"] [data-song="t02"] .th-title { text-shadow: 0 0 14px rgba(255, 79, 174, .7); }
+
+/* 03 地底より: 画面中央に来たものだけピントが合う */
+[data-song="t03"] .th-title { font-weight: 400; letter-spacing: .32em; }
+[data-song="t03"] [data-focus] { filter: blur(var(--fb, 0px)); opacity: var(--fo, 1); }
+.spark { width: 44px; height: 44px; margin: 70px auto 0; position: relative; opacity: 0; }
+.spark::before, .spark::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.spark::before { width: 44px; height: 1.5px; background: linear-gradient(90deg, transparent, #fff6d8, transparent); }
+.spark::after { width: 1.5px; height: 44px; background: linear-gradient(180deg, transparent, #fff6d8, transparent); }
+.spark.on { animation: spark 1.6s ease-out 1 forwards; }
+@keyframes spark { 0% { opacity: 0; transform: scale(.2) rotate(0); } 35% { opacity: 1; transform: scale(1) rotate(45deg); } 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
+
+/* 04 夕焼けと平熱: 歌詞が1行ずつ灯る */
+[data-song="t04"] .ly {
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .9s calc(var(--i) * 70ms), transform .9s calc(var(--i) * 70ms);
+  text-shadow: 0 1px 14px rgba(20, 14, 40, .35);
+}
+[data-song="t04"] .lyrics.in .ly, [data-motion="minimal"] [data-song="t04"] .ly { opacity: 1; transform: none; }
